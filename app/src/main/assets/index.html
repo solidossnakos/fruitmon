@@ -62,7 +62,7 @@ function render(){cam.x=clamp(player.x*T-canvas.width/2,0,W*T-canvas.width);cam.
  let r=player.x>75?'FROSTPEAK RANGE':player.x>60?'CRYSTALWATER LAKE':player.y>48?'WHISPERING WOODS':player.x<30&&player.y>31?'STORYBOOK VILLAGE':'MEADOWSHIRE';document.getElementById('region').textContent=r;document.getElementById('coords').textContent='DAY '+state.day+' · '+player.x+','+player.y;
 }
 function panelOpen(){return [...document.querySelectorAll('.panel')].some(p=>!p.classList.contains('hidden'))}
-function blocked(x,y){if(x<1||y<1||x>=W-1||y>=H-1)return true;return [4,6,7,8].includes(map[y]?.[x])||objects.some(o=>(o.type==='tree'||o.type==='rock'||o.type==='house')&&x>=o.x&&x<o.x+(o.w||1)&&y>=o.y&&y<o.y+(o.h||1))||npcs.some(n=>n.x===x&&n.y===y)}
+function blocked(x,y){if(x<1||y<1||x>=W-1||y>=H-1)return true;return [4,6,7].includes(map[y]?.[x])||objects.some(o=>(o.type==='tree'||o.type==='rock'||o.type==='house')&&x>=o.x&&x<o.x+(o.w||1)&&y>=o.y&&y<o.y+(o.h||1))||npcs.some(n=>n.x===x&&n.y===y)}
 function step(dx,dy){if(panelOpen())return;let x=player.x+dx,y=player.y+dy;if(!blocked(x,y)){player.x=x;player.y=y;if(map[y][x]===2&&Math.random()<.13)encounter()}render()}
 function loop(ts){if(ts-lastMove>125&&!panelOpen()){let dx=0,dy=0;if(keys.ArrowLeft||keys.a)dx=-1;if(keys.ArrowRight||keys.d)dx=1;if(keys.ArrowUp||keys.w)dy=-1;if(keys.ArrowDown||keys.s)dy=1;if(dx||dy){step(dx,dy);lastMove=ts}}requestAnimationFrame(loop)}
 window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===' '&&!panelOpen())interact();if(e.key.toLowerCase()==='e')openPanel('menu');if(e.key==='Escape')hidePanels()});window.addEventListener('keyup',e=>keys[e.key]=false);
