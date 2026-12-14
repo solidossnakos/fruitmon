@@ -123,12 +123,25 @@ function drawObject(o){
 }
 function person(x,y,playerChar=false,emoji=''){
  let sx=x*T-cam.x,sy=y*T-cam.y,walk=Math.floor(Date.now()/170)%2;
- rect(sx+3,sy+14,11,2,'#31543b');rect(sx+5,sy+13,3,3,'#344a78');rect(sx+10,sy+13+(walk&&playerChar?1:0),3,3,'#344a78');
- rect(sx+4,sy+6,10,8,playerChar?'#bd3948':'#654a91');rect(sx+3,sy+7,2,6,playerChar?'#e05a55':'#a67bd0');
- rect(sx+5,sy+2,8,6,'#f0c58a');rect(sx+4,sy+1,10,4,playerChar?'#563b2d':'#4c345e');rect(sx+5,sy+4,2,1,'#332d34');rect(sx+10,sy+4,2,1,'#332d34');
- rect(sx+5,sy+9,8,2,playerChar?'#f1d56c':'#e4d7a5');rect(sx+4,sy+15,4,1,'#243b5e');rect(sx+10,sy+15,4,1,'#243b5e');
- if(playerChar){rect(sx+2,sy+1,12,2,'#c74346');rect(sx+3,sy,10,2,'#e96a54')}
- if(emoji){ctx.font='11px monospace';ctx.fillText(emoji,sx+3,sy+1)}
+ rect(sx+2,sy+14,13,3,'#31543b');
+ if(playerChar){
+  const hero=data[(active()?.id||1)-1],face=hero?hero.emoji:'🍎';
+  // Small companion-style overworld avatar with a shaded outline and animated bob.
+  const bob=walk?1:0;
+  rect(sx+3,sy+5+bob,11,9,'#285c3d');rect(sx+4,sy+3+bob,9,10,'#285c3d');
+  rect(sx+4,sy+4+bob,9,9,'#e6b94f');rect(sx+6,sy+2+bob,6,3,'#f6d66e');
+  rect(sx+5,sy+6+bob,2,2,'#fff0c0');rect(sx+10,sy+6+bob,2,2,'#fff0c0');
+  rect(sx+6,sy+7+bob,1,2,'#45352d');rect(sx+10,sy+7+bob,1,2,'#45352d');
+  ctx.font='12px monospace';ctx.textAlign='center';ctx.fillText(face,sx+8,sy+10+bob);ctx.textAlign='start';
+  rect(sx+5,sy+14,3,2,'#68452f');rect(sx+10,sy+14,3,2,'#68452f');
+ }else{
+  rect(sx+5,sy+13,3,3,'#344a78');rect(sx+10,sy+13+(walk?1:0),3,3,'#344a78');
+  rect(sx+4,sy+6,10,8,'#654a91');rect(sx+3,sy+7,2,6,'#a67bd0');
+  rect(sx+5,sy+2,8,6,'#f0c58a');rect(sx+4,sy+1,10,4,'#4c345e');
+  rect(sx+5,sy+4,2,1,'#332d34');rect(sx+10,sy+4,2,1,'#332d34');
+  rect(sx+5,sy+9,8,2,'#e4d7a5');
+  if(emoji){ctx.font='11px monospace';ctx.fillText(emoji,sx+3,sy+1)}
+ }
 }
 
 build();stats();render();requestAnimationFrame(loop);
