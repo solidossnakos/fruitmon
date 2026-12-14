@@ -1,12 +1,15 @@
-# FRUITMON Android project
-A portrait, offline Android WebView game prototype with touch controls, 151 species, turn-based battles, capture, party management, encyclopedia, and local autosave.
+# MAGIC REALMS: The Character Quest
 
-## Build the APK
-The included GitHub Actions workflow builds a debug APK automatically. Push to main or manually run **Actions → Build FRUITMON Android APK → Run workflow**. Download the `fruitmon-debug-apk` artifact from the completed run (retained for 14 days).
+An unofficial, fan-made retro character-collecting game inspired by classic handheld RPGs. Explore, battle, recruit, and collect 151 Disney and Pixar characters in an original, text-and-emoji pixel-inspired interface.
 
-Alternatively, open this folder in Android Studio with Android SDK Platform 35 and JDK 17 installed, then build the debug APK.
+## Android build
+GitHub Actions automatically builds a debug APK on pushes to main. Open **Actions → Build FRUITMON Android APK** and download the `fruitmon-debug-apk` artifact from the latest successful run.
 
-## Notes
-- No internet permission is requested; gameplay works offline.
-- Save data is stored in WebView local storage on the device.
-- This is a playable prototype; graphics are emoji-based placeholders and the game can be expanded with custom pixel-art sprites, music, quests, evolutions, and balancing.
+## Game features
+- 151 character roster with eight magical affinities
+- Turn-based battles, signature moves, type strengths, resistances and an immunity mechanic
+- Recruit encounters, party roster, character archive and local autosave
+- Touch controls and offline play
+
+## Fan project notice
+This is an unofficial, non-commercial fan-made project and is not affiliated with, endorsed by, or sponsored by Disney or Pixar. Character names belong to their respective owners. The prototype uses emoji placeholders rather than official character artwork or audio.
