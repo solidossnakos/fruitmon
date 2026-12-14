@@ -1,27 +1,28 @@
 # FRUITMON REALMS
 
-A retro creature-collecting RPG starring an original roster of 151 fruit and vegetable friends. Explore a colorful open world, discover produce companions, battle with elemental abilities and uncover hidden treasures.
+A cozy, original fruit-and-vegetable collecting RPG with a colorful open world and a warm, storybook farming-life atmosphere.
 
-## Open-world adventure
-- Expanded scrolling overworld with meadows, a village, forests, lake, beach, bridge, mountain foothills and a hidden cave
-- Procedurally scattered scenery: layered trees, bushes, flowers, rocks and decorative ground details
-- Village NPCs, a supply merchant, healing shop, treasure chest and quest giver
-- Quest journal, star rewards, party healing and local save data
+## Cozy open world
+- Scrolling 120 × 96 tile world with meadows, forest, village, lake, beach, mountain trail and cave
+- Rich grass and dirt textures, animated water shimmer, rocky cliffs and layered tree canopies
+- Village cottages with timber trim, bright windows, chimneys and doors
+- Farm plot with staged crops, wooden fences, orchard fruit, mushrooms, benches, lamps and signposts
+- NPC conversations, merchant, healing supplies, quests and hidden treasure
 - Keyboard controls (WASD / arrows) and Android touch D-pad
 
 ## Fruitmon collection
-- 151 fruit and vegetable species, from apples and berries to pumpkins, mushrooms and tropical produce
+- 151 fruit and vegetable species
 - Eight elemental types: Bloom, Flame, Aqua, Earth, Spark, Frost, Mystic and Toxic
-- Turn-based battles, signature moves, type advantages, resistances and an immunity rule
-- Recruit wild encounters, build a party and browse the searchable produce encyclopedia
+- Turn-based battles, signature moves, type advantages and recruitable wild encounters
+- Party roster, searchable produce encyclopedia and local autosave
 
-## 16-bit-inspired presentation
-- SNES / Game Boy Advance-inspired pixel palette and crisp pixel rendering
-- Layered tree canopies, textured ground, detailed cottages, rocks, water highlights and cave crystals
-- Fruitmon-inspired player avatar based on the active party leader
-- Animated water shimmer and character walk-cycle details
+## Visual and technical notes
+- Original procedural pixel art inspired by cozy 16-bit farming RPGs; no copied Stardew Valley sprites, tiles or assets
+- 16 × 16 tile drawing on a crisp pixel canvas, layered colors, highlights and simple character walk animation
+- All scenery is drawn locally in code and works offline; no external asset downloads
+- Designed to remain comfortably below the 100 MB APK ceiling
 
 ## Android build
 GitHub Actions builds a debug APK on pushes to the default branch. Open **Actions** and download the `fruitmon-debug-apk` artifact from the latest successful run.
 
-This is an original fan-style prototype; it does not use Disney or Pixar characters or official artwork.
+This is an original prototype, not affiliated with Stardew Valley or its creators.
