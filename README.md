@@ -17,6 +17,12 @@ An unofficial, fan-made retro character-collecting RPG prototype. Explore an ori
 - Keyboard controls (WASD / arrows) and touch D-pad
 - Offline play with local autosave
 
+## 16-bit visual upgrade
+- Expanded 640×360 pixel canvas for a wider, more detailed view
+- SNES / Game Boy Advance-inspired layered pixel scenery and richer palettes
+- Detailed tree canopies, house roofs, windows, cave crystals and player/NPC sprites
+- Animated water highlights and terrain texture details
+
 ## Android build
 GitHub Actions builds a debug APK on pushes to the default branch. Open **Actions** and download the `fruitmon-debug-apk` artifact from the latest successful run.
 
